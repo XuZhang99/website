@@ -173,7 +173,7 @@ const isCurrentHref = (href?: string) => {
       ]}
     >
       <div class="items-center flex justify-between w-full md:w-auto">
-        <div class="flex">
+        <div class="flex items-center">
           {
             showToggleTheme && (
               <ToggleTheme label={locale === 'zh' ? '切换深色/浅色模式' : 'Toggle between Dark and Light mode'} />
@@ -253,50 +253,7 @@ const isCurrentHref = (href?: string) => {
     white-space: nowrap;
   }
 
-  /* Matches the top navigation pills on docs.xllm-ai.com. */
-  .header-pill {
-    align-items: center;
-    background-color: transparent;
-    background-clip: padding-box;
-    border: 1px solid transparent;
-    border-radius: 0.625rem;
-    color: color-mix(in srgb, var(--aw-color-text-default) 88%, transparent);
-    cursor: pointer;
-    display: inline-flex;
-    font-weight: 500;
-    gap: 0.5rem;
-    line-height: 1;
-    padding: 0.55rem 0.75rem;
-    position: relative;
-    text-decoration: none;
-    transform: scale(1);
-    transform-origin: center;
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease,
-      color 160ms ease,
-      transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    white-space: nowrap;
-    will-change: transform;
-  }
-
-  .header-pill:is(:hover, :focus-visible) {
-    background-color: color-mix(in srgb, var(--aw-color-primary) 8%, transparent);
-    color: var(--aw-color-accent);
-    transform: scale(1.045);
-  }
-
-  .header-pill:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--aw-color-primary) 55%, transparent);
-    outline-offset: 2px;
-  }
-
-  .header-pill[aria-current='page'] {
-    background-color: color-mix(in srgb, var(--aw-color-primary) 12%, transparent);
-    border-color: color-mix(in srgb, var(--aw-color-primary) 26%, transparent);
-    color: var(--aw-color-accent);
-  }
-
+  /* Pill styles come from the global `.header-pill` rule in tailwind.css. */
   .header-github {
     gap: 0.45rem;
   }
@@ -313,19 +270,6 @@ const isCurrentHref = (href?: string) => {
   @media (max-width: 767px) {
     .header-nav .header-pill {
       padding-block: 0.75rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header-pill {
-      transition:
-        background-color 160ms ease,
-        border-color 160ms ease,
-        color 160ms ease;
-    }
-
-    .header-pill:is(:hover, :focus-visible) {
-      transform: none;
     }
   }
 </style>

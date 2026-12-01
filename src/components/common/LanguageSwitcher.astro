@@ -17,7 +17,7 @@ const languageLinks = (['en', 'zh'] as const).map((locale) => ({
 ---
 
 <details class="language-menu" data-language-menu>
-  <summary aria-label={current.switchLabel}>
+  <summary class="header-pill" aria-label={current.switchLabel}>
     <svg aria-hidden="true" class="language-icon" height="16" viewBox="0 0 24 24" width="16">
       <path d="m5 8 6 6"></path>
       <path d="m4 14 6-6 2-3"></path>
@@ -99,45 +99,18 @@ const languageLinks = (['en', 'zh'] as const).map((locale) => ({
   }
 
   .language-menu summary {
-    align-items: center;
-    background-clip: padding-box;
-    border: 1px solid transparent;
-    border-radius: 0.625rem;
-    color: var(--aw-color-text-muted);
-    cursor: pointer;
-    display: flex;
     font-size: 0.875rem;
-    font-weight: 500;
-    gap: 0.35rem;
-    line-height: 1;
     list-style: none;
-    padding: 0.55rem 0.75rem;
-    transform: scale(1);
-    transform-origin: center;
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease,
-      color 160ms ease,
-      transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
     user-select: none;
-    white-space: nowrap;
-    will-change: transform;
   }
 
   .language-menu summary::-webkit-details-marker {
     display: none;
   }
 
-  .language-menu summary:focus-visible {
-    outline: none;
-  }
-
-  .language-menu summary:is(:hover, :focus-visible),
   .language-menu[open] summary {
-    background-color: rgb(235 39 0 / 8%);
-    border-color: rgb(235 39 0 / 26%);
+    background-color: color-mix(in srgb, var(--aw-color-primary) 8%, transparent);
     color: var(--aw-color-accent);
-    transform: scale(1.045);
   }
 
   .language-menu svg {
@@ -206,18 +179,6 @@ const languageLinks = (['en', 'zh'] as const).map((locale) => ({
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .language-menu summary {
-      transition:
-        background-color 160ms ease,
-        border-color 160ms ease,
-        color 160ms ease;
-    }
-
-    .language-menu summary:is(:hover, :focus-visible),
-    .language-menu[open] summary {
-      transform: none;
-    }
-
     .language-menu .chevron-icon {
       transition: none;
     }
